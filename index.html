@@ -36,10 +36,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .next{border:1.5px solid #fff;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:5px 10px;font-weight:700;font-size:13px;min-height:34px}
 .next:hover{background:rgba(255,255,255,.24)}
 .body{display:grid;grid-template-columns:150px minmax(0,1.25fr) minmax(0,2fr) 30px;grid-template-rows:auto repeat(6,minmax(0,1fr));gap:6px;padding:10px 28px 6px;min-height:0}.body>*{min-height:0}
-.st{display:flex;flex-direction:column;justify-content:center;gap:1px;border-right:3px solid var(--line);padding-right:10px;font-size:13px;color:var(--mut);line-height:1.25}
+.st{grid-column:1;display:flex;flex-direction:column;justify-content:center;gap:1px;padding-right:26px;font-size:13px;color:var(--mut);line-height:1.25}
 .st .n{width:24px;height:24px;border-radius:50%;background:var(--vb);color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px;margin-bottom:3px}
 .st b{color:var(--ink);font-size:14.5px;font-family:Tahoma,Verdana,sans-serif}.st .d{color:var(--org);font-weight:700}
 .st.grow .n{background:var(--org)}
+.pijl{grid-column:1;grid-row:1/8;justify-self:end;width:18px;position:relative;pointer-events:none;margin:6px 0 4px}
+.pijl::before{content:"";position:absolute;left:7px;top:12px;bottom:0;width:4px;border-radius:2px;background:linear-gradient(to top,var(--vb),var(--dvb) 55%,var(--org))}
+.pijl::after{content:"";position:absolute;left:0;top:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:14px solid var(--org)}
+.pijl span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);font-family:Tahoma,Verdana,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dvb);background:var(--sheet);padding:2px 6px;white-space:nowrap}
 .blk{border:0;border-radius:6px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6px 12px;gap:1px;position:relative;transition:filter .15s,transform .15s}
 .blk:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .blk .k{font-size:11.5px;opacity:.85}
@@ -78,7 +82,7 @@ ul,ol{margin:4px 0;padding-left:20px}li{margin:2px 0}
 .note{font-size:14px;color:var(--mut)}
 .box{background:var(--bg);border-radius:10px;padding:12px 14px;margin-top:10px}
 @media(prefers-reduced-motion:reduce){.pane,.scrim,.blk{transition:none}.blk:hover{transform:none}}
-@media print{@page{size:A4 landscape;margin:0}body{background:#fff}.top,.pane,.scrim,.foot button,.next{display:none}.wrap{padding:0;overflow:visible}.sheet{width:297mm;height:210mm;box-shadow:none;aspect-ratio:auto}.head,.blk,.gc,.bak,.tag,.st .n{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{@page{size:A4 landscape;margin:0}body{background:#fff}.top,.pane,.scrim,.foot button,.next{display:none}.wrap{padding:0;overflow:visible}.sheet{width:297mm;height:210mm;box-shadow:none;aspect-ratio:auto}.head,.blk,.gc,.bak,.tag,.st .n,.pijl::before,.pijl::after{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <style>.consult{display:none;align-items:center;justify-content:center;gap:.6em;flex-wrap:wrap;background:var(--vb);color:#fff;border-bottom:3px solid var(--org);font-family:Tahoma,Verdana,sans-serif;font-size:14px;line-height:1.4;padding:9px 16px;text-align:center}.consult.on{display:flex}.consult a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:2px}.consult a:focus-visible{outline:2px solid #fff;outline-offset:2px}@media print{.consult{display:none!important}}</style>
 </head>
@@ -145,7 +149,7 @@ function draw(){
  $("po").innerHTML=`<span>IW Academy<br>Omdat opleiden werkt!</span>${isM?'<button type="button" class="next" data-go="eerste-monteur">Vervolg: Eerste monteur →</button>':""}`;
  $("lg").innerHTML=legend();$("fn").textContent=fnote();
  /* cert(row, nr, id, titel, sub, variant, tag) */
- const cert=(row,nr,id,t,sub,v="",tag="")=>`<button type="button" class="blk cert ${v}${tag?" t":""}" style="grid-row:${row}" data-d="${id}">${tag}<span class="k">IW-certificaat</span><b>${esc(t)}</b><span class="s">${sub}</span></button><span class="nr${v==="dim"?" dim":""}" style="grid-row:${row}">${nr}</span>`;
+ const cert=(row,nr,id,t,sub,v="",tag="")=>`<button type="button" class="blk cert ${v}${tag?" t":""}" style="grid-row:${row}" data-d="${id}">${tag}<span class="k">IW-certificaat ${nr}</span><b>${esc(t)}</b><span class="s">${sub}</span></button><span class="nr${v==="dim"?" dim":""}" style="grid-row:${row}">${nr}</span>`;
  const dz=ov?`<button type="button" class="gc dz" data-d="b0"><span class="tg">Monteur</span><b>Zonnestroom- en laad&shy;voorzieningen aanleggen I</b></button><button type="button" class="gc dz em" data-d="b0"><span class="tg e">Eerste monteur</span><b>Zonnestroom- en laad&shy;voorzieningen aanleggen II</b></button>`
   :`<button type="button" class="gc dz${isE?" em":""}" data-d="b0"><span class="lb">Zonnestroom</span><b>Zonnestroom- en laad&shy;voorzieningen aanleggen ${isM?"I":"II"}</b></button>`;
  const ftw2=ov?`<span><span class="d">12–24 mnd</span> Monteur</span><span><span class="d">12–36 mnd</span> Eerste monteur</span>`:`<span class="d">${isM?"12–24":"12–36"} mnd</span><span>${isM?"Monteur":"Eerste monteur"}</span>`;
@@ -158,7 +162,8 @@ ${cert(3,5,"c5",r.m.c,`${nw} werkgebieden`,"",'<span class="tag">Monteur</span>'
 <div class="split" aria-hidden="true"></div>`;
  }else if(isM){
   top=`<button type="button" class="blk end" style="grid-row:2/4" data-d="vm"><span class="nq">NLQF</span><span class="k">IW Vakbewijs 2</span><b>${esc(r.m.f)}</b><span class="s">mbo-niveau 2 · eindpunt én instap Eerste monteur</span></button>
-${cert("2/4",5,"c5",r.m.c,`${nw} werkgebieden`)}`;
+${cert(2,6,"c6",r.em.c,`vervolg Eerste monteur · dezelfde ${nw} werkgebieden op niveau 3`,"dim",'<span class="tag o">Vervolg</span>')}
+${cert(3,5,"c5",r.m.c,`${nw} werkgebieden`)}`;
  }else{
   top=`<button type="button" class="blk end" style="grid-row:2/4" data-d="vem"><span class="nq">NLQF</span><span class="k">IW Vakbewijs 2</span><b>${esc(r.em.f)}</b><span class="s">mbo-niveau 3 · certificaat 1–6</span></button>
 ${cert(2,6,"c6",r.em.c,`dezelfde ${nw} werkgebieden, op niveau 3`,"em")}
@@ -170,6 +175,7 @@ ${cert(3,5,"c5",r.m.c,`${nw} werkgebieden, op niveau 2`)}`;
 <div class="st" style="grid-row:2/4"><span class="n">3</span><b>Fit to Work 2</b>${ftw2}</div>
 <div class="st" style="grid-row:4/7"><span class="n">2</span><b>Fit to Work 1</b><span class="d">3–12 mnd</span><span>voor iedereen</span></div>
 <div class="st" style="grid-row:7"><span class="n">1</span><b>Fit to Start</b><span class="d">0–3 mnd</span><span>voor iedereen</span></div>
+<div class="pijl" aria-hidden="true"><span>Groei</span></div>
 ${top}
 <button type="button" class="blk bw" style="grid-row:4/8" data-d="v1"><span class="nq">NLQF</span><span class="k">IW Vakbewijs 1</span><b>Vakbasis elektrotechniek</b><span class="s">certificaat 1 t/m 4</span></button>
 <div class="fts" aria-hidden="true"><span><b>Fit to Start</b><br>certificaat 1 · onderdeel van Vakbewijs 1</span></div>
